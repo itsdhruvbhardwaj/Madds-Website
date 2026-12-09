@@ -43,7 +43,7 @@ export const server = createServer(async (request, response) => {
 });
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const host = process.env.HOST || 'localhost';
+  const host = process.env.HOST || '0.0.0.0';
   const port = Number(process.env.PORT || 5175);
   server.listen(port, host, () => console.log('Madds Technologies running at http://' + host + ':' + port + '/'));
 }
