@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import {services,projects,process,legal,filters} from './content.js';
-export const routes=['/','/services','/services/madds-pr-studio','/projects','/about','/contact','/support',...Object.keys(legal),...projects.map(p=>'/projects/'+p.slug)];
+export const routes=['/','/services','/services/madds-pr-studio','/projects','/about','/contact','/support','/workspace',...Object.keys(legal),...projects.map(p=>'/projects/'+p.slug)];
 const nav=[['Home','/'],['Services','/services'],['Projects','/projects'],['About','/about'],['Contact','/contact'],['Support','/support']];
 export function metadata(path){
  const project=projects.find(p=>path==='/projects/'+p.slug);
@@ -11,7 +11,8 @@ export function metadata(path){
  '/projects':['Projects','Explore products and projects from Madds Technologies, including Madds AI Photo Studio and Status Hub.'],
  '/about':['About','Meet Madds Technologies, an India-based product-driven technology studio.'],
  '/contact':['Contact','For project questions, product queries, or general inquiries, email Madds Technologies support.'],
- '/support':['Support','Contact Madds Technologies support for product questions, project inquiries, and general assistance.']
+ '/support':['Support','Contact Madds Technologies support for product questions, project inquiries, and general assistance.'],
+ '/workspace':['Madds Workspace','Choose a Madds product workspace.']
  }[path]??['Page not found','Find your way back to Madds Technologies.']);
 }
 const shapes={
@@ -70,6 +71,7 @@ function ContactForm(){
 }
 function Contact(){return <><Intro label="Contact" title="Start a conversation">For project questions, product queries, or general inquiries, email our support team.</Intro><section className="wrap contact-layout"><article className="card"><h2>Contact Madds Technologies</h2><p>Use this address for project discussions, product questions, partnerships, or any other inquiry.</p><a className="text-link" href="mailto:madds.support@gmail.com">madds.support@gmail.com</a></article></section></>}
 function Support(){return <><Intro label="Support" title="How can we help?">For help with Madds products, services, or a general question, contact our support team by email.</Intro><section className="wrap prose-area support-page"><article className="card"><h2>Email support</h2><p>Send your question to <a className="text-link" href="mailto:madds.support@gmail.com">madds.support@gmail.com</a>. Include the product or service you’re asking about and enough detail for us to understand your query.</p><a className="button primary" href="mailto:madds.support@gmail.com">Email support</a></article><article className="card"><h2>What you can ask about</h2><ul><li>Questions about Madds AI Photo Studio or Status Hub</li><li>Project, service, and partnership inquiries</li><li>Website feedback or help finding information</li><li>Other questions for Madds Technologies</li></ul></article></section></>}
+function Workspace(){return <section className="wrap workspace-page"><p className="eyebrow">Madds Technologies</p><h1>Choose your workspace</h1><p className="workspace-intro">Open the workspace for the product you want to use.</p><div className="workspace-options"><a className="card workspace-option" href="https://madds-web-app.onrender.com/"><span className="workspace-kicker">AI product</span><h2>AI Photo Studio Workspace</h2><p>Create and manage personalised AI imagery in Madds Photo Studio.</p><span className="text-link">Open Photo Studio <span aria-hidden="true">↗</span></span></a><a className="card workspace-option" href="https://admin-portal-7t2l.onrender.com/"><span className="workspace-kicker">PR workspace</span><h2>PR Studio Workspace</h2><p>Plan campaigns, coordinate submissions, and review project progress.</p><span className="text-link">Open PR Studio <span aria-hidden="true">↗</span></span></a></div><p className="workspace-support">Need help? <a href="mailto:madds.support@gmail.com">Contact Madds support</a></p></section>}
 function Legal({entry}){return <><Intro label="Legal and trust" title={entry[0]}/><section className="wrap prose-area">{entry[1].map(([title,body])=><article key={title}><h2>{title}</h2><p>{body}</p></article>)}</section></>}
 export default function App({path}){
  const p=projects.find(p=>'/projects/'+p.slug===path);
@@ -77,7 +79,7 @@ export default function App({path}){
  if(p)page=<Project project={p}/>;
  else if(legal[path])page=<Legal entry={legal[path]}/>;
  else if(path==='/services/madds-pr-studio')page=<PrStudio/>;
- else page=({'/':<Home/>,'/services':<Services/>,'/projects':<Projects/>,'/about':<About/>,'/contact':<Contact/>,'/support':<Support/>}[path]??<><Intro label="404" title="Page not found"/><div className="wrap section"><Button to="/">Back to home</Button></div></>);
+ else page=({'/':<Home/>,'/services':<Services/>,'/projects':<Projects/>,'/about':<About/>,'/contact':<Contact/>,'/support':<Support/>,'/workspace':<Workspace/>}[path]??<><Intro label="404" title="Page not found"/><div className="wrap section"><Button to="/">Back to home</Button></div></>);
  return <><a className="skip" href="#main">Skip to content</a><Header path={path}/><main id="main" tabIndex={-1}>{page}</main><Footer/>{path!=='/contact'&&<a className="float" href="/contact"><Icon name="spark"/> Let’s build something</a>}</>
 }
 

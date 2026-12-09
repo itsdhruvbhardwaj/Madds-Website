@@ -20,6 +20,8 @@ export const server = createServer(async (request, response) => {
     response.writeHead(400).end();
     return;
   }
+  const hostname = request.headers.host?.split(':')[0]?.toLowerCase();
+  if (hostname === 'workspace.maddsofficial.com' && path === '/') path = '/workspace';
   if (path === '/api/contact') return contact(request, response);
   if (!['GET', 'HEAD'].includes(request.method)) {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end();

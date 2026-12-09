@@ -59,3 +59,17 @@ footer{border-top:1px solid var(--line);padding:43px 0 85px;background:#101011}.
 .header-wordmark{width:40px;height:40px;aspect-ratio:1;object-fit:contain;object-position:center}
 
 .header-wordmark{width:118px;height:40px;aspect-ratio:auto;object-fit:contain;object-position:left center}
+
+.workspace-page{padding-block:clamp(54px,9vw,108px);min-height:calc(100vh - 240px)}
+.workspace-page>h1{max-width:800px;font-size:clamp(2.7rem,6vw,5rem)}
+.workspace-intro{font-size:1.08rem;margin:18px 0 34px}
+.workspace-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:1000px}
+.workspace-option{display:flex;flex-direction:column;align-items:flex-start;min-height:230px;padding:clamp(22px,4vw,34px);border-color:#514437;transition:border-color .18s,transform .18s}
+.workspace-option:hover{border-color:var(--gold);transform:translateY(-3px)}
+.workspace-option h2{font-size:clamp(1.55rem,3vw,2.2rem);margin:14px 0 4px}
+.workspace-option p{margin:8px 0 25px;max-width:390px}
+.workspace-kicker{color:#c3a374;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase}
+.workspace-option .text-link{margin-top:auto}
+.workspace-support{margin-top:30px;font-size:.9rem}
+.workspace-support a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:680px){.workspace-options{grid-template-columns:1fr}.workspace-option{min-height:195px}}
