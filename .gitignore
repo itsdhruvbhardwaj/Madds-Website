@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.ssr/
+.env.local
+.npm-cache/
+backend/data/
+.vite/
+.env*
+!.env.example
+/.openai/
+/output/

@@ -1,0 +1,22 @@
+{
+  "name": "madds-technologies",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --ssr src/entry-server.jsx --outDir .ssr && vite build && node prerender.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "vite": "7.3.8",
+    "tailwindcss": "4.1.18",
+    "@tailwindcss/vite": "4.1.18"
+  },
+  "overrides": {
+    "jiti": "2.6.1"
+  }
+}

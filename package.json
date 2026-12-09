@@ -1,0 +1,11 @@
+{
+  "name": "madds-technologies-website",
+  "private": true,
+  "scripts": {
+    "postinstall": "npm ci --prefix frontend",
+    "dev": "npm --prefix frontend run dev --",
+    "build": "npm --prefix frontend run build",
+    "start": "node backend/server.mjs",
+    "preview": "npm start"
+  }
+}
